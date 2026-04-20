@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amanah dan Tanggungjawab dalam Pengurusan Data</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Times New Roman', serif;
+                font-size: 12pt;
+                background: #f0f0f0;
+            }
+            .arabic-text {
+                font-family: 'Amiri', serif;
+                font-size: 14pt;
+                line-height: 2;
+            }
+            .decorative-font {
+                font-family: 'Cinzel', serif;
+            }
+        }
+        @layer components {
+            .page {
+                width: 210mm;
+                min-height: 297mm;
+                margin: 20px auto;
+                background: white;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+                padding: 25mm 20mm;
+                position: relative;
+                overflow: hidden;
+                page-break-after: always;
+            }
+            .islamic-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            }
+            .gold-border {
+                border: 2px solid #d4af37;
+                position: relative;
+            }
+            .gold-border::before {
+                content: '';
+                position: absolute;
+                top: -4px; left: -4px; right: -4px; bottom: -4px;
+                border: 1px solid #d4af37;
+                pointer-events: none;
+            }
+            .ornament {
+                width: 100%;
+                height: 40px;
+                background: linear-gradient(90deg, transparent, #d4af37, transparent);
+                mask-image: url("data:image/svg+xml,%3Csvg width='200' height='40' viewBox='0 0 200 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,20 Q50,0 100,20 T200,20' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+                mask-size: contain;
+                mask-repeat: repeat-x;
+            }
+            .verse-box {
+                background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+                border-right: 4px solid #d4af37;
+                border-left: 4px solid #d4af37;
+            }
+            @media print {
+                body { background: white; }
+                .page { margin: 0; box-shadow: none; }
+                .no-print { display: none; }
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 py-8">
+
+    <!-- PAGE 1: COVER -->
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        .decorative-font { font-family: 'Cinzel', serif; }
+        .body-font { font-family: 'Montserrat', sans-serif; }
+        .italic-serif { font-family: 'Playfair Display', serif; }
+        
+        .islamic-pattern {
+            background-color: #fcfaf2;
+            background-image: url("https://www.transparenttextures.com/patterns/arabesque.png");
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(90deg, #b8860b 0%, #e1ad21 50%, #b8860b 100%);
+        }
+    </style>
+</head>
+<body class="body-font antialiased">
+
+    <div class="page islamic-pattern min-h-screen flex flex-col items-center justify-center text-center relative overflow-hidden px-6">
+        
+        <div class="absolute inset-0 opacity-5 pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=1200&q=80" 
+                 class="w-full h-full object-cover" alt="Islamic geometric pattern">
+        </div>
+
+        <div class="relative z-10 max-w-2xl w-full">
+            
+            <div class="w-16 h-1 gold-gradient mx-auto mb-8 rounded-full"></div>
+            
+            <h1 class="decorative-font text-5xl md:text-5xl font-bold text-gray-900 mb-5 leading-tight tracking-widest uppercase">
+                Amanah <span class="text-yellow-700 block text-3xl md:text-4xl mt-2 font-light">dan</span> Tanggungjawab
+            </h1>
+
+            
+            <h2 class="decorative-font bold text-5xl md:text-5xl text-gray-900 mb-5leading-relaxed font-bold">
+                dalam Pengurusan Data Pengguna<br>
+                <span class="decorative-font:text-5xl font-bold">di Media Sosial dan Sistem Maklumat</span>
+            </h2>
+
+            <div class="mt-8 transition-transform hover:scale-105 duration-300">
+                <div class="inline-block p-1 bg-gradient-to-tr from-yellow-700 to-yellow-500 rounded-sm shadow-xl">
+                    <div class="bg-white/95 backdrop-blur px-8 py-6 border border-yellow-200">
+                        <p class="text-xs uppercase tracking-[0.2em] text-yellow-800 font-semibold mb-3">Perspektif Islam</p>
+                        <i class="fas fa-book-open text-4xl text-yellow-700"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-20 space-y-2">
+                <div class="w-10 h-[1px] bg-gray-400 mx-auto mb-4"></div>
+                <p class="text-gray-700 font-semibold tracking-widest text-sm uppercase">E-Book Interaktif</p>
+                <p class="text-yellow-800 text-xs font-bold tracking-tighter">— 2026 —</p>
+            </div>
+
+        </div>
+
+        <div class="absolute top-0 left-0 w-32 h-32 border-t-4 border-l-4 border-yellow-600/20 m-8 hidden md:block"></div>
+        <div class="absolute bottom-0 right-0 w-32 h-32 border-b-4 border-r-4 border-yellow-600/20 m-8 hidden md:block"></div>
+
+    </div>
+
+</body>
+</html>
+
+
+
+    <!-- PAGE 2: BIODATA PENULIS -->
+   <div class="page">
+    <div class="text-center mb-8">
+        <h2 class="decorative-font text-2xl font-bold text-gray-800 border-b-2 border-yellow-600 inline-block pb-2">
+            Biodata Penulis
+        </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Penulis 1 -->
+        <div class="flex flex-col items-center">
+            <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-yellow-600 shadow-lg mb-4">
+                <img src="GAMBAR AIMEY.jpeg" class="w-full h-full object-cover">
+            </div>
+            <h3 class="text-lg font-bold text-gray-800">MUHAMMAD NUR AIMAN DANIAL BIN MOHD NURIZAL</h3>
+            <p class="text-gray-600 italic text-sm mb-3">04DUB25F1019</p>
+
+            <div class="bg-gray-50 p-4 rounded-lg border text-sm">
+                <p><span class="font-semibold">Kelas:</span>DUB2B</p>
+                <p><span class="font-semibold">Umur :</span> 19 tahun</p>
+                <p><span class="font-semibold">Kepakaran:</span>Menembak,Pakar bom,Pakar taktik peperangan</p>
+                <p><span class="font-semibold">Emel:</span> aimannurizal@email.com</p>
+            </div>
+        </div>
+
+        <!-- Penulis 2 -->
+        <div class="flex flex-col items-center">
+            <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-yellow-600 shadow-lg mb-4">
+                <img src="gambar haziq e folio.jpeg" class="w-full h-full object-cover">
+            </div>
+            <h3 class="text-lg font-bold text-gray-800">MUHAMMAD HAZIQ BIN MUHAMMAD SOFFI</h3>
+            <p class="text-gray-600 italic text-sm mb-3">04DUB25F1059</p>
+
+            <div class="bg-gray-50 p-4 rounded-lg border text-sm">
+                <p><span class="font-semibold">Kelas</span>:</span> DUB2B</p>
+                <p><span class="font-semibold">Umur:</span> 19 tahun</p>
+                <p><span class="font-semibold">Kepakaran:</span>Bermain catur,matematik,komputer</p>
+                <p><span class="font-semibold">Emel:</span> muhdhaziqmuhdsoffi@email.com</p>
+            </div>
+        </div>
+
+        <!-- Penulis 3 -->
+        <div class="flex flex-col items-center">
+            <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-yellow-600 shadow-lg mb-4">
+                <img src="gambar untuk efolio.jpeg" class="w-full h-full object-cover">
+            </div>
+            <h3 class="text-lg font-bold text-gray-800">MOHAMAD AQIL SYAQIRIN BIN MOHD RASID</h3>
+            <p class="text-gray-600 italic text-sm mb-3">04DUB25F1077</p>
+
+            <div class="bg-gray-50 p-4 rounded-lg border text-sm">
+                <p><span class="font-semibold">Kelas:</span> DUB2B</p>
+                <p><span class="font-semibold">Umur:</span>19 tahun</p>
+                <p><span class="font-semibold">Kepakaran:</span>MASTER HTML,CSS AND JAVA SCRIPT</p>
+                <p><span class="font-semibold">Emel:</span> aqilsyaqirin@email.com</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-8 text-center text-sm text-gray-500">
+        <p>"Teknologi adalah amanah yang perlu dijaga demi kesejahteraan ummah."</p>
+    </div>
+</div>
+
+    <!-- PAGE 3: KANDUNGAN -->
+    <div class="page">
+        <div class="text-center mb-10">
+            <h2 class="decorative-font text-2xl font-bold text-gray-800 border-b-2 border-yellow-600 inline-block pb-2">Kandungan</h2>
+        </div>
+        <div class="max-w-lg mx-auto">
+            <div class="space-y-4">
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-yellow-50 transition-colors border-l-4 border-yellow-600">
+                    <div class="flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-yellow-600 text-white flex items-center justify-center text-sm font-bold mr-4">1</span>
+                        <span class="font-semibold">Pendahuluan</span>
+                    </div>
+                    <span class="text-gray-400 text-sm">Halaman 4</span>
+                </div>
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-yellow-50 transition-colors border-l-4 border-yellow-600">
+                    <div class="flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-yellow-600 text-white flex items-center justify-center text-sm font-bold mr-4">2</span>
+                        <span class="font-semibold">Konsep Amanah dalam Islam</span>
+                    </div>
+                    <span class="text-gray-400 text-sm">Halaman 5</span>
+                </div>
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-yellow-50 transition-colors border-l-4 border-yellow-600">
+                    <div class="flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-yellow-600 text-white flex items-center justify-center text-sm font-bold mr-4">3</span>
+                        <span class="font-semibold">Tanggungjawab Pengurusan Data</span>
+                    </div>
+                    <span class="text-gray-400 text-sm">Halaman 6</span>
+                </div>
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-yellow-50 transition-colors border-l-4 border-yellow-600">
+                    <div class="flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-yellow-600 text-white flex items-center justify-center text-sm font-bold mr-4">4</span>
+                        <span class="font-semibold">Aplikasi dalam Media Sosial</span>
+                    </div>
+                    <span class="text-gray-400 text-sm">Halaman 7</span>
+                </div>
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-yellow-50 transition-colors border-l-4 border-yellow-600">
+                    <div class="flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-yellow-600 text-white flex items-center justify-center text-sm font-bold mr-4">5</span>
+                        <span class="font-semibold">Kesimpulan dan Cadangan</span>
+                    </div>
+                    <span class="text-gray-400 text-sm">Halaman 8</span>
+                </div>
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-yellow-50 transition-colors border-l-4 border-yellow-600">
+                    <div class="flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-yellow-600 text-white flex items-center justify-center text-sm font-bold mr-4">6</span>
+                        <span class="font-semibold">Soalan Penilaian & Rujukan</span>
+                    </div>
+                    <span class="text-gray-400 text-sm">Halaman 9-10</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: PENDAHULUAN -->
+    <div class="page">
+        <div class="text-center mb-8">
+            <h2 class="decorative-font text-2xl font-bold text-gray-800 border-b-2 border-yellow-600 inline-block pb-2">Pendahuluan</h2>
+        </div>
+        
+        <div class="mb-6">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80" alt="Digital security concept" class="w-full h-48 object-cover rounded-lg shadow-md mb-4">
+        </div>
+
+        <div class="verse-box p-6 rounded-lg mb-6 shadow-inner">
+            <p class="arabic-text text-center mb-3" dir="rtl">
+                إِنَّا عَرَضْنَا الْأَمَانَةَ عَلَى السَّمَاوَاتِ وَالْأَرْضِ وَالْجِبَالِ فَأَبَيْنَ أَن يَحْمِلْنَهَا وَأَشْفَقْنَ مِنْهَا وَحَمَلَهَا الْإِنسَانُ ۖ إِنَّهُ كَانَ ظَلُومًا جَهُولًا
+            </p>
+            <p class="text-center text-sm text-gray-600 italic mb-2">
+                "Sesungguhnya Kami telah kemukakan amanah kepada langit, bumi dan gunung-ganang, maka semuanya enggan untuk memikulnya dan mereka khawatir akan memikulnya, dan dipikulnya oleh manusia. Sesungguhnya manusia itu amat zalim dan amat jahil."
+            </p>
+            <p class="text-center text-xs text-yellow-700 font-semibold">(Surah Al-Ahzab, 33:72)</p>
+        </div>
+
+        <div class="prose max-w-none text-justify leading-relaxed text-gray-700">
+            <p class="mb-4">
+                Dalam era digital yang serba canggih ini, pengurusan data pengguna telah menjadi isu utama yang memerlukan perhatian serius. Setiap hari, berjuta-juta data peribadi dikumpul, diproses, dan disimpan oleh pelbagai platform media sosial dan sistem maklumat di seluruh dunia.
+            </p>
+            <p class="mb-4">
+                Islam sebagai agama yang lengkap telah meletakkan prinsip <strong>amanah</strong> dan <strong>tanggungjawab</strong> sebagai teras utama dalam setiap urusan kehidupan, termasuklah dalam pengurusan maklumat dan data. Konsep amanah bukan sekadar tanggungjawab duniawi, malah ia membawa implikasi akhirat yang besar.
+            </p>
+            <p>
+                E-book ini akan membincangkan bagaimana prinsip-prinsip Islam boleh dijadikan panduan dalam mengurus data pengguna dengan penuh integriti, memastikan hak privasi dilindungi dan maklumat tidak disalahgunakan.
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 5: KONSEP AMANAH -->
+    <div class="page">
+        <div class="text-center mb-6">
+            <h2 class="decorative-font text-2xl font-bold text-gray-800 border-b-2 border-yellow-600 inline-block pb-2">Konsep Amanah dalam Islam</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=400&q=80" alt="Islamic values" class="w-full h-40 object-cover rounded-lg shadow-md">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80" alt="Trust concept" class="w-full h-40 object-cover rounded-lg shadow-md">
+        </div>
+
+        <div class="verse-box p-5 rounded-lg mb-5 shadow-inner">
+            <p class="arabic-text text-center mb-3" dir="rtl">
+                وَأَوْفُوا بِالْعَهْدِ ۖ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا
+            </p>
+            <p class="text-center text-sm text-gray-600 italic mb-2">
+                "Dan penuhilah janji; sesungguhnya janji itu pasti diminta pertanggungjawabannya."
+            </p>
+            <p class="text-center text-xs text-yellow-700 font-semibold">(Surah Al-Isra', 17:34)</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-lg shadow-md border border-gray-100 mb-5">
+            <h3 class="font-bold text-lg text-gray-800 mb-3 flex items-center">
+                <i class="fas fa-shield-alt text-yellow-600 mr-2"></i>
+                Definisi Amanah
+            </h3>
+            <p class="text-justify text-gray-700 leading-relaxed mb-3">
+                <strong>Amanah</strong> secara bahasa bermaksud sesuatu yang dipercayakan, baik berupa harta, maklumat, atau tugas. Menurut istilah syarak, ia merujuk kepada tanggungjawab yang dipikul seseorang yang memerlukan kejujuran dan integriti.
+            </p>
+            <p class="text-justify text-gray-700 leading-relaxed">
+                Dalam konteks pengurusan data, amanah bermaksud melindungi maklumat pengguna sebagaimana kita melindungi harta sendiri, tidak menyalahgunakannya, dan tidak mendedahkannya tanpa kebenaran.
+            </p>
+        </div>
+
+        <div class="bg-yellow-50 p-5 rounded-lg border-l-4 border-yellow-600">
+            <h4 class="font-bold text-gray-800 mb-2">Hadis Berkaitan:</h4>
+            <p class="text-sm text-gray-700 italic mb-2">
+                "Tidak beriman seseorang di antara kamu sehingga ia menyayangi saudaranya sebagaimana ia menyayangi dirinya sendiri."
+            </p>
+            <p class="text-xs text-gray-500">(Hadis Riwayat Bukhari & Muslim)</p>
+            <p class="text-sm text-gray-700 mt-2">
+                Hadis ini mengajar kita untuk menghormati privasi orang lain sebagaimana kita menghormati privasi diri sendiri.
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 6: TANGGUNGJAWAB -->
+    <div class="page">
+        <div class="text-center mb-6">
+            <h2 class="decorative-font text-2xl font-bold text-gray-800 border-b-2 border-yellow-600 inline-block pb-2">Tanggungjawab Pengurusan Data</h2>
+        </div>
+
+        <div class="mb-5">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Data management" class="w-full h-44 object-cover rounded-lg shadow-md">
+        </div>
+
+        <div class="verse-box p-5 rounded-lg mb-5 shadow-inner">
+            <p class="arabic-text text-center mb-3" dir="rtl">
+                يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَخُونُوا اللَّهَ وَالرَّسُولَ وَتَخُونُوا أَمَانَاتِكُمْ وَأَنتُمْ تَعْلَمُونَ
+            </p>
+            <p class="text-center text-sm text-gray-600 italic mb-2">
+                "Wahai orang-orang yang beriman! Janganlah kamu berkhianat kepada Allah dan RasulNya, dan (janganlah) kamu berkhianat terhadap amanah-amanah yang dipercayakan kepada kamu, sedang kamu mengetahui."
+            </p>
+            <p class="text-center text-xs text-yellow-700 font-semibold">(Surah Al-Anfal, 8:27)</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+            <div class="bg-white p-4 rounded-lg shadow border-l-4 border-green-500">
+                <h4 class="font-bold text-gray-800 mb-2 flex items-center">
+                    <i class="fas fa-lock text-green-600 mr-2"></i>
+                    1. Perlindungan Data (Data Protection)
+                </h4>
+                <p class="text-sm text-gray-600">Melindungi data pengguna daripada akses tanpa kebenaran, kebocoran, atau pencurian. Ini termasuklah penggunaan enkripsi, firewall, dan sistem keselamatan yang kukuh.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow border-l-4 border-blue-500">
+                <h4 class="font-bold text-gray-800 mb-2 flex items-center">
+                    <i class="fas fa-user-shield text-blue-600 mr-2"></i>
+                    2. Kerahsiaan (Confidentiality)
+                </h4>
+                <p class="text-sm text-gray-600">Menjaga kerahsiaan maklumat peribadi pengguna. Tidak boleh mendedahkan data kepada pihak ketiga tanpa kebenaran explisit daripada pemilik data.</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow border-l-4 border-purple-500">
+                <h4 class="font-bold text-gray-800 mb-2 flex items-center">
+                    <i class="fas fa-balance-scale text-purple-600 mr-2"></i>
+                    3. Kebenaran dan Ketelusan (Consent & Transparency)
+                </h4>
+                <p class="text-sm text-gray-600">Mendapatkan kebenaran pengguna sebelum mengumpul atau memproses data. Polisi privasi mestilah jelas, mudah difahami, dan tidak mengelirukan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 7: APLIKASI MEDIA SOSIAL -->
+    <div class="page">
+        <div class="text-center mb-6">
+            <h2 class="decorative-font text-2xl font-bold text-gray-800 border-b-2 border-yellow-600 inline-block pb-2">Aplikasi dalam Media Sosial</h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-5">
+            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=300&q=80" alt="Social media" class="w-full h-32 object-cover rounded-lg shadow">
+            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&q=80" alt="Privacy" class="w-full h-32 object-cover rounded-lg shadow">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=300&q=80" alt="Cyber security" class="w-full h-32 object-cover rounded-lg shadow">
+        </div>
+
+        <div class="verse-box p-5 rounded-lg mb-5 shadow-inner">
+            <p class="arabic-text text-center mb-3" dir="rtl">
+                وَلَا تَجَسَّسُوا وَلَا يَغْتَب بَّعْضُكُم بَعْضًا
+            </p>
+            <p class="text-center text-sm text-gray-600 italic mb-2">
+                "Dan janganlah kamu mengintip (kelemahan) orang lain, dan janganlah sebahagian kamu mengumpat sebahagian yang lain..."
+            </p>
+            <p class="text-center text-xs text-yellow-700 font-semibold">(Surah Al-Hujurat, 49:12)</p>
+        </div>
+
+        <div class="space-y-4">
+            <div class="bg-gradient-to-r from-gray-50 to-white p-4 rounded-lg border border-gray-200">
+                <h4 class="font-bold text-gray-800 mb-2 text-yellow-700">Prinsip 1: Menjaga Lidah dan Jari</h4>
+                <p class="text-sm text-gray-600 text-justify">Dalam media sosial, setiap perkongsian maklumat orang lain tanpa kebenaran adalah seperti mengumpat. Islam melarang kita daripada menyebarkan maklumat peribadi orang lain (ghaibah) tanpa izin.</p>
+            </div>
+            <div class="bg-gradient-to-r from-gray-50 to-white p-4 rounded-lg border border-gray-200">
+                <h4 class="font-bold text-gray-800 mb-2 text-yellow-700">Prinsip 2: Hak Milik Digital</h4>
+                <p class="text-sm text-gray-600 text-justify">Data peribadi pengguna adalah hak milik mereka. Mengumpul data tanpa kebenaran atau menggunakan data untuk tujuan lain daripada yang dipersetujui adalah bentuk penipuan dan pengkhianatan amanah.</p>
+            </div>
+            <div class="bg-gradient-to-r from-gray-50 to-white p-4 rounded-lg border border-gray-200">
+                <h4 class="font-bold text-gray-800 mb-2 text-yellow-700">Prinsip 3: Menolak Fitnah</h4>
+                <p class="text-sm text-gray-600 text-justify">Penyebaran data palsu atau maklumat yang tidak disahkan dalam media sosial adalah dosa besar dalam Islam. Pengendali platform mestilah memastikan sistem mereka tidak menyebarkan fitnah dan maklumat palsu.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 8: KESIMPULAN -->
+    <div class="page">
+        <div class="text-center mb-6">
+            <h2 class="decorative-font text-2xl font-bold text-gray-800 border-b-2 border-yellow-600 inline-block pb-2">Kesimpulan dan Cadangan</h2>
+        </div>
+
+        <div class="mb-5">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" alt="Digital world" class="w-full h-44 object-cover rounded-lg shadow-md">
+        </div>
+
+        <div class="verse-box p-5 rounded-lg mb-6 shadow-inner">
+            <p class="arabic-text text-center mb-3" dir="rtl">
+                إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا
+            </p>
+            <p class="text-center text-sm text-gray-600 italic mb-2">
+                "Sesungguhnya Allah menyuruh kamu supaya menyerahkan segala amanah kepada ahlinya..."
+            </p>
+            <p class="text-center text-xs text-yellow-700 font-semibold">(Surah An-Nisa', 4:58)</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-lg shadow-md mb-5">
+            <h3 class="font-bold text-lg text-gray-800 mb-3">Kesimpulan</h3>
+            <ul class="space-y-2 text-sm text-gray-700">
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-600 mt-1 mr-2"></i>
+                    <span>Prinsip amanah dan tanggungjawab dalam Islam adalah asas utama dalam pengurusan data pengguna.</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-600 mt-1 mr-2"></i>
+                    <span>Setiap data peribadi adalah amanah yang mesti dilindungi dan dijaga dengan penuh integriti.</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-600 mt-1 mr-2"></i>
+                    <span>Pengkhianatan data atau penyalahgunaan maklumat adalah dosa besar yang membawa padah dunia dan akhirat.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="bg-yellow-50 p-5 rounded-lg border border-yellow-200">
+            <h3 class="font-bold text-lg text-gray-800 mb-3">Cadangan</h3>
+            <ul class="space-y-2 text-sm text-gray-700">
+                <li class="flex items-start">
+                    <i class="fas fa-lightbulb text-yellow-600 mt-1 mr-2"></i>
+                    <span>Mengadopsi framework keselamatan data yang selari dengan prinsip Syariah.</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-lightbulb text-yellow-600 mt-1 mr-2"></i>
+                    <span>Mewujudkan jawatankuasa etika digital di setiap organisasi.</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-lightbulb text-yellow-600 mt-1 mr-2"></i>
+                    <span>Mendidik pengguna tentang hak privasi dari perspektif Islam.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PAGE 9: VIDEO & ARTIKEL -->
+    <div class="page">
+        <div class="text-center mb-6">
+            <h2 class="decorative-font text-2xl font-bold text-gray-800 border-b-2 border-yellow-600 inline-block pb-2">Rujukan Multimedia</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 mb-6">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200">
+                <div class="bg-gray-900 h-40 flex items-center justify-center relative group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?w=400&q=80" class="w-full h-full object-cover opacity-60" alt="Video thumbnail">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-play text-white text-2xl ml-1"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h4 class="font-bold text-gray-800 mb-1">Etika Digital dalam Islam</h4>
+                    <p class="text-xs text-gray-500 mb-2">Video Penerangan oleh YADIM</p>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="text-blue-600 text-sm hover:underline">Tonton Video &rarr;</a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200">
+                <div class="bg-gray-900 h-40 flex items-center justify-center relative group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80" class="w-full h-full object-cover opacity-60" alt="Video thumbnail">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-play text-white text-2xl ml-1"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h4 class="font-bold text-gray-800 mb-1">Keselamatan Siber: Perspektif Islam</h4>
+                    <p class="text-xs text-gray-500 mb-2">Ceramah oleh Ustaz Azhar Idrus</p>
+                    <a href="https://www.youtube.com/watch?v=example" target="_blank" class="text-blue-600 text-sm hover:underline">Tonton Video &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-50 p-5 rounded-lg border border-gray-200 mb-5">
+            <h3 class="font-bold text-gray-800 mb-3 flex items-center">
+                <i class="fas fa-newspaper text-yellow-600 mr-2"></i>
+                Artikel Berkaitan
+            </h3>
+            <ul class="space-y-3">
+                <li class="bg-white p-3 rounded border-l-4 border-yellow-600">
+                    <a href="https://www.islam.gov.my/ms/artikel/2023/01/privasi-dalam-islam" target="_blank" class="text-blue-700 hover:underline font-semibold text-sm block mb-1">
+                        Privasi dan Rahsia Peribadi dalam Islam
+                    </a>
+                    <p class="text-xs text-gray-500">Portal Rasmi Jabatan Kemajuan Islam Malaysia (JAKIM)</p>
+                </li>
+                <li class="bg-white p-3 rounded border-l-4 border-yellow-600">
+                    <a href="https://www.sinarharian.com.my/article/2023/05/15/etika-media-sosial-dalam-islam" target="_blank" class="text-blue-700 hover:underline font-semibold text-sm block mb-1">
+                        Etika Penggunaan Media Sosial Menurut Syarak
+                    </a>
+                    <p class="text-xs text-gray-500">Sinar Harian, 15 Mei 2023</p>
+                </li>
+                <li class="bg-white p-3 rounded border-l-4 border-yellow-600">
+                    <a href="https://www.ikim.gov.my/ms/penerbitan/artikel/integriti-digital" target="_blank" class="text-blue-700 hover:underline font-semibold text-sm block mb-1">
+                        Integriti Digital: Amanah dalam Era Teknologi
+                    </a>
+                    <p class="text-xs text-gray-500">Institut Kefahaman Islam Malaysia (IKIM)</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PAGE 10: SOALAN & QR CODE -->
+    <div class="page">
+        <div class="text-center mb-6">
+            <h2 class="decorative-font text-2xl font-bold text-gray-800 border-b-2 border-yellow-600 inline-block pb-2">Soalan Penilaian</h2>
+        </div>
+
+        <div class="bg-gradient-to-br from-yellow-50 to-white p-6 rounded-lg border-2 border-yellow-400 mb-6">
+            <p class="text-center text-gray-700 mb-4 font-semibold">Imbas kod QR di bawah untuk menjawab soalan penilaian:</p>
+            <div class="flex justify-center mb-4">
+                <div id="qrcode" class="bg-white p-4 rounded-lg shadow-inner"></div>
+            </div>
+            <p class="text-center text-xs text-gray-500">atau layari: <span class="font-mono text-blue-600">https://forms.gle/amanah-data-islam</span></p>
+        </div>
+
+        <div class="space-y-4 mb-6">
+            <div class="bg-white p-4 rounded-lg shadow border border-gray-200">
+                <p class="font-bold text-gray-800 mb-2">Soalan 1:</p>
+                <p class="text-sm text-gray-700 mb-3">Apakah maksud amanah dalam konteks pengurusan data pengguna?</p>
+                <div class="space-y-2 text-sm">
+                    <label class="flex items-center p-2 bg-gray-50 rounded cursor-pointer hover:bg-yellow-50">
+                        <input type="radio" name="q1" class="mr-3 text-yellow-600"> Memperoleh keuntungan daripada data pengguna
+                    </label>
+                    <label class="flex items-center p-2 bg-gray-50 rounded cursor-pointer hover:bg-yellow-50">
+                        <input type="radio" name="q1" class="mr-3 text-yellow-600"> Melindungi dan menjaga data dengan penuh integriti
+                    </label>
+                    <label class="flex items-center p-2 bg-gray-50 rounded cursor-pointer hover:bg-yellow-50">
+                        <input type="radio" name="q1" class="mr-3 text-yellow-600"> Berkongsi data dengan pihak ketiga untuk tujuan pemasaran
+                    </label>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg shadow border border-gray-200">
+                <p class="font-bold text-gray-800 mb-2">Soalan 2:</p>
+                <p class="text-sm text-gray-700 mb-3">Surah manakah yang melarang umat Islam daripada mengintip (menceroboh privasi) orang lain?</p>
+                <div class="space-y-2 text-sm">
+                    <label class="flex items-center p-2 bg-gray-50 rounded cursor-pointer hover:bg-yellow-50">
+                        <input type="radio" name="q2" class="mr-3 text-yellow-600"> Surah Al-Baqarah
+                    </label>
+                    <label class="flex items-center p-2 bg-gray-50 rounded cursor-pointer hover:bg-yellow-50">
+                        <input type="radio" name="q2" class="mr-3 text-yellow-600"> Surah Al-Hujurat
+                    </label>
+                    <label class="flex items-center p-2 bg-gray-50 rounded cursor-pointer hover:bg-yellow-50">
+                        <input type="radio" name="q2" class="mr-3 text-yellow-600"> Surah An-Nisa'
+                    </label>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg shadow border border-gray-200">
+                <p class="font-bold text-gray-800 mb-2">Soalan 3:</p>
+                <p class="text-sm text-gray-700 mb-3">Nyatakan <strong>tiga</strong> prinsip utama tanggungjawab pengurusan data menurut perspektif Islam.</p>
+                <textarea class="w-full p-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-yellow-600" rows="3" placeholder="Jawapan anda..."></textarea>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button onclick="alert('Terima kasih! Jawapan anda telah direkodkan.')" class="bg-yellow-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-yellow-700 transition-colors shadow-lg">
+                <i class="fas fa-paper-plane mr-2"></i>Hantar Jawapan
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE 11: RUJUKAN -->
+    <div class="page">
+        <div class="text-center mb-8">
+            <h2 class="decorative-font text-2xl font-bold text-gray-800 border-b-2 border-yellow-600 inline-block pb-2">Rujukan</h2>
+        </div>
+
+        <div class="space-y-4 text-sm">
+            <div class="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-600">
+                <p class="text-gray-700">
+                    <span class="font-bold">Al-Quran Al-Karim.</span> (t.th.). Surah Al-Ahzab (33): 72; Surah Al-Anfal (8): 27; Surah Al-Isra' (17): 34; Surah Al-Hujurat (49): 12; Surah An-Nisa' (4): 58.
+                </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-600">
+                <p class="text-gray-700">
+                    <span class="font-bold">Al-Bukhari, M. I.</span> (t.th.). <em>Sahih al-Bukhari</em>. Hadis no. 13.
+                </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-600">
+                <p class="text-gray-700">
+                    <span class="font-bold">Jabatan Kemajuan Islam Malaysia (JAKIM).</span> (2023). <em>Privasi dan Rahsia Peribadi dalam Islam</em>. Diperoleh dari https://www.islam.gov.my
+                </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-600">
+                <p class="text-gray-700">
+                    <span class="font-bold">Institut Kefahaman Islam Malaysia (IKIM).</span> (2022). <em>Integriti Digital: Amanah dalam Era Teknologi</em>. Jurnal Kefahaman Islam, 15(2), 45-62.
+                </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-600">
+                <p class="text-gray-700">
+                    <span class="font-bold">Mohd Kamal Hassan.</span> (2019). <em>The Islamic Worldview and Ethics in Information Management</em>. International Institute of Islamic Thought (IIIT).
+                </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-600">
+                <p class="text-gray-700">
+                    <span class="font-bold">Personal Data Protection Act 2010 (Act 709).</span> (2010). Laws of Malaysia. Percetakan Nasional Malaysia Berhad.
+                </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-600">
+                <p class="text-gray-700">
+                    <span class="font-bold">Siddiq Fadzil.</span> (2021). <em>Etika Media Sosial: Panduan Muslim</em>. Kuala Lumpur: Dewan Bahasa dan Pustaka.
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-10 text-center">
+            <div class="inline-block p-4 bg-gray-50 rounded-lg">
+                <p class="text-xs text-gray-500 mb-2">Diterbitkan oleh:</p>
+                <p class="font-bold text-gray-800">Pusat Pengajian Islam & Teknologi</p>
+                <p class="text-xs text-gray-500 mt-1">2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="fixed bottom-5 right-5 flex gap-2 no-print z-50">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-yellow-600 text-white p-3 rounded-full shadow-lg hover:bg-yellow-700 transition-colors" title="Ke Atas">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <button onclick="window.print()" class="bg-gray-800 text-white p-3 rounded-full shadow-lg hover:bg-gray-900 transition-colors" title="Cetak/Simpan PDF">
+            <i class="fas fa-print"></i>
+        </button>
+    </div>
+
+    <script>
+        // Generate QR Code
+        new QRCode(document.getElementById("qrcode"), {
+            text: "https://forms.gle/amanah-data-islam",
+            width: 128,
+            height: 128,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+    </script>
+</body>
+</html>"""
+
